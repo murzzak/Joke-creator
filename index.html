@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f3f4f8">
+    <title class="header-joke">JokeBox — Need a laugh?</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div class="page-shell">
+        <header class="site-header">
+            <a class="brand" href="#top" aria-label="JokeBox home">
+                <span class="brand-mark" aria-hidden="true">J</span>
+                <span>JokeBox</span>
+            </a>
+
+            <nav class="main-nav" aria-label="Main navigation">
+                <a class="nav-link active" href="#generator">Generator</a>
+                <a class="nav-link" href="#favorites">Favorites</a>
+            </nav>
+        </header>
+
+        <main id="top">
+            <section class="hero" id="generator">
+                <span class="eyebrow">A LITTLE JOY, ON DEMAND</span>
+                <h1>Need a laugh<span class="accent-dot">?</span></h1>
+                <p>Pick a category, get a joke, and make your day a little brighter.</p>
+            </section>
+
+            <section class="generator-card" aria-labelledby="generator-title">
+                <div class="card-heading">
+                    <div>
+                        <span class="eyebrow">THE JOKE GENERATOR</span>
+                        <h2 id="generator-title">Find your funny</h2>
+                        <div id="joke-result"><h3></h3></div>
+                    </div>
+                    <button id="favorite-button" type="button">
+                        Add to Favorites
+                    </button>
+                </div>
+
+                <form id="joke-form" class="joke-form">
+                    <label for="category">Choose a category</label>
+                    <div class="form-controls">
+                        <div class="select-wrap">
+                            <select name="category" id="category">
+                                <option value="Any">Any category</option>
+                                <option value="Programming">Programming</option>
+                                <option value="Misc">Miscellaneous</option>
+                                <option value="Dark">Dark</option>
+                                <option value="Pun">Pun</option>
+                                <option value="Spooky">Spooky</option>
+                                <option value="Christmas">Christmas</option>
+                            </select>
+                        </div>
+
+                        <button class="primary-button" id="get-joke-button" type="submit">
+                            <span>Get a joke</span>
+                            <span class="button-arrow" aria-hidden="true">↗</span>
+                        </button>
+                    </div>
+                </form>
+
+                <div class="joke-output" id="joke-result" aria-live="polite" aria-atomic="true">
+                    <div class="empty-state" id="empty-state">
+                        <div class="empty-icon" aria-hidden="true">笑</div>
+                        <p class="empty-title">Your next laugh is one click away.</p>
+                        <p class="empty-description">Choose a category above and let the jokes begin.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="favorites-section" id="favorites" aria-labelledby="favorites-title">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">SAVE THE GOOD ONES</span>
+                        <h2 id="favorites-title">Your favorites</h2>
+                    </div>
+                    <span class="favorites-count" id="favorites-count">0 saved</span>
+                </div>
+
+                <div class="favorites-panel" id="favorites-list">
+                    <div class="favorites-empty" id="favorites-empty">
+                        <span class="favorites-heart" aria-hidden="true">♡</span>
+                        <p>No favorites yet</p>
+                        <span>Your saved jokes will show up here.</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <span>JokeBox</span>
+            <span>Made for people who love a good laugh.</span>
+        </footer>
+    </div>
+</body>
+</html>
