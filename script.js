@@ -8,41 +8,32 @@ const favoritesCount = document.getElementById("favorites-count");
 
 let favorites = JSON.parse(localStorage.getItem("favorites")) || [];
 let currentJoke = "";
-
 // Получение шутки с JokeAPI
 async function getJoke() {
     try {
         const selectedCategory = categorySelect.value;
-
         const response = await fetch(
             `https://v2.jokeapi.dev/joke/${selectedCategory}?safe-mode`
         );
-
         if (!response.ok) {
             throw new Error("Server error");
         }
-
         const data = await response.json();
-
         if (data.error) {
             throw new Error("API error");
         }
-
         if (data.type === "single") {
             currentJoke = data.joke;
         } else {
             currentJoke = data.setup + " " + data.delivery;
         }
-
         jokeResult.textContent = currentJoke;
         favoriteButton.disabled = false;
-
     } catch (error) {
         console.error("Error fetching joke:", error);
         jokeResult.textContent = "Something went wrong. Please try again!";
         currentJoke = "";
         favoriteButton.disabled = true;
-
     } finally {
         button.querySelector("span").textContent = "Get another joke";
         button.disabled = false;
@@ -52,37 +43,28 @@ async function getJoke() {
 // Получение новой шутки при отправке формы
 jokeForm.addEventListener("submit", async function(event) {
     event.preventDefault();
-
     button.querySelector("span").textContent = "Loading...";
     button.disabled = true;
     favoriteButton.disabled = true;
-
     await getJoke();
 });
-
 // Добавление шутки в избранное
 favoriteButton.addEventListener("click", function() {
     if (currentJoke === "") {
         return;
     }
-
     if (favorites.includes(currentJoke)) {
         return;
     }
-
     favorites.push(currentJoke);
-
     localStorage.setItem("favorites", JSON.stringify(favorites));
-
     renderFavorites();
 });
 
 // Отображение избранных шуток
 function renderFavorites() {
     favoritesList.innerHTML = "";
-
     favoritesCount.textContent = favorites.length + " saved";
-
     if (favorites.length === 0) {
         favoritesList.innerHTML = `
             <div class="favorites-empty">
@@ -93,35 +75,45 @@ function renderFavorites() {
         `;
         return;
     }
-
     favorites.forEach(function(joke, index) {
         const item = document.createElement("div");
         item.className = "favorite-item";
-
         const text = document.createElement("p");
         text.textContent = joke;
-
         const removeButton = document.createElement("button");
         removeButton.className = "icon-button";
         removeButton.textContent = "Remove";
         removeButton.type = "button";
-
         removeButton.addEventListener("click", function() {
             favorites.splice(index, 1);
-
             localStorage.setItem("favorites", JSON.stringify(favorites));
-
             renderFavorites();
         });
-
         item.appendChild(text);
         item.appendChild(removeButton);
-
         favoritesList.appendChild(item);
     });
 }
 
 // Загрузка избранного при открытии сайта
 renderFavorites();
-
 favoriteButton.disabled = true;
+// Создание QR-кода для сайта
+const siteUrl = "https://YOUR-USERNAME.github.io/YOUR-REPOSITORY/";
+const footer = document.querySelector("footer");
+if (footer) {
+    const qrSection = document.createElement("div");
+    qrSection.className = "qr-section";
+    const title = document.createElement("p");
+    title.textContent = "Scan to visit JokeBox";
+    const qrImage = document.createElement("img");
+    qrImage.src = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(siteUrl)}`;
+    qrImage.alt = "JokeBox website QR code";
+    qrImage.width = 180;
+    qrImage.height = 180;
+    qrSection.style.textAlign = "center";
+    qrSection.style.margin = "25px auto";
+    qrSection.appendChild(title);
+    qrSection.appendChild(qrImage);
+    footer.appendChild(qrSection);
+}
