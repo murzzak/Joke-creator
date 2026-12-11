@@ -99,7 +99,7 @@ function renderFavorites() {
 renderFavorites();
 favoriteButton.disabled = true;
 // Создание QR-кода для сайта
-const siteUrl = "https://YOUR-USERNAME.github.io/YOUR-REPOSITORY/";
+const siteUrl = "https://murzzak.github.io/Joke-creator/";
 const footer = document.querySelector("footer");
 if (footer) {
     const qrSection = document.createElement("div");
