@@ -9,6 +9,12 @@ const favoritesCount = document.getElementById("favorites-count");
 let favorites = JSON.parse(localStorage.getItem("favorites")) || [];
 let currentJoke = "";
 // Получение шутки с JokeAPI
+
+function animateJoke() {
+    jokeResult.classList.remove("joke-animate");
+    void jokeResult.offsetWidth;
+    jokeResult.classList.add("joke-animate");
+}
 async function getJoke() {
     try {
         const selectedCategory = categorySelect.value;
@@ -28,6 +34,7 @@ async function getJoke() {
             currentJoke = data.setup + " " + data.delivery;
         }
         jokeResult.textContent = currentJoke;
+        animateJoke();
         favoriteButton.disabled = false;
     } catch (error) {
         console.error("Error fetching joke:", error);
@@ -117,3 +124,40 @@ if (footer) {
     qrSection.appendChild(qrImage);
     footer.appendChild(qrSection);
 }
+
+// Смена темы
+const themeButton = document.createElement("button");
+
+themeButton.id = "theme-toggle";
+themeButton.type = "button";
+
+document.body.appendChild(themeButton);
+
+// Загрузка темы
+if (localStorage.getItem("jokebox-theme") === "dark") {
+    document.body.classList.add("dark-theme");
+}
+
+// Смена кнопки
+function updateThemeButton() {
+    if (document.body.classList.contains("dark-theme")) {
+        themeButton.textContent = "☀️ Light theme";
+    } else {
+        themeButton.textContent = "🌙 Dark theme";
+    }
+}
+
+updateThemeButton();
+
+//Смена темы
+themeButton.addEventListener("click", function() {
+    document.body.classList.toggle("dark-theme");
+
+    if (document.body.classList.contains("dark-theme")) {
+        localStorage.setItem("jokebox-theme", "dark");
+    } else {
+        localStorage.setItem("jokebox-theme", "light");
+    }
+
+    updateThemeButton();
+});
